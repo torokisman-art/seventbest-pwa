@@ -24,7 +24,6 @@
 <body>
   <iframe id="frame" title="SeventBest" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <section id="setup"><div class="card"><h1>SeventBest belum dikonfigurasi</h1><p>Konfigurasi alamat aplikasi belum terbaca. Periksa file <code>config.js</code> pada hosting PWA.</p></div></section>
-  <a id="direct" href="#" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:4;padding:10px 14px;border-radius:12px;background:#0b66ad;color:#fff;text-decoration:none;font:600 13px Arial">Buka langsung</a>
   <script>
     (function(){
       const url=String(window.SEVENTBEST_APP_URL||'').trim();
@@ -34,7 +33,6 @@
         return;
       }
       document.getElementById('frame').src=url;
-      document.getElementById('direct').href=url;
       if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));}
     })();
   </script>
