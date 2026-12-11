@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "SeventBest - Manajemen RT/RW Net",
+  "short_name": "SeventBest",
+  "description": "Aplikasi pembukuan dan manajemen RT/RW Net",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef5fb",
+  "theme_color": "#0b66ad",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

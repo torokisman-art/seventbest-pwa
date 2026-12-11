@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b66ad">
+  <meta name="description" content="SeventBest - Manajemen RT/RW Net">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>SeventBest</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#eef5fb;color:#12344d}
+    #frame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f3f7fb}
+    #setup{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:22px;background:#eef5fb;z-index:5}
+    .card{width:min(460px,100%);background:#fff;border:1px solid #d9e2ec;border-radius:18px;padding:24px;box-shadow:0 12px 36px #12344d18}
+    h1{font-size:25px;margin:0 0 8px}p{line-height:1.55;color:#52677b;font-size:14px}code{overflow-wrap:anywhere}
+  </style>
+  <script src="config.js"></script>
+</head>
+<body>
+  <iframe id="frame" title="SeventBest" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <section id="setup"><div class="card"><h1>SeventBest belum dikonfigurasi</h1><p>Konfigurasi alamat aplikasi belum terbaca. Periksa file <code>config.js</code> pada hosting PWA.</p></div></section>
+  <a id="direct" href="#" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:4;padding:10px 14px;border-radius:12px;background:#0b66ad;color:#fff;text-decoration:none;font:600 13px Arial">Buka langsung</a>
+  <script>
+    (function(){
+      const url=String(window.SEVENTBEST_APP_URL||'').trim();
+      if(!/^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec(?:\?.*)?$/.test(url)){
+        document.getElementById('frame').style.display='none';
+        document.getElementById('setup').style.display='flex';
+        return;
+      }
+      document.getElementById('frame').src=url;
+      document.getElementById('direct').href=url;
+      if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));}
+    })();
+  </script>
+</body>
+</html>
