@@ -1,6 +1,6 @@
 /* Cache hanya shell PWA. Halaman aplikasi, login, transaksi, dan data Google Sheets
    tidak disimpan offline demi menjaga keamanan dan mencegah data kedaluwarsa. */
-const CACHE='seventbest-pwa-shell-v1';
+const CACHE='seventbest-pwa-shell-v2';
 const SHELL=['./','./index.html','./manifest.webmanifest','./config.js','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
